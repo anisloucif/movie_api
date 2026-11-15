@@ -2,7 +2,12 @@
 require_once 'get-proxy.php';
 
 
-define('API_KEY', '9e43f45f94705cc8e1d5a0400d19a7b7');
+// Clé API TMDB : dans config.php (non versionné, voir README)
+if (file_exists(__DIR__ . '/config.php')) {
+    require_once __DIR__ . '/config.php';
+} else {
+    define('API_KEY', getenv('TMDB_API_KEY') ?: '');
+}
 define('IMG_BASE', 'https://image.tmdb.org/t/p/');
 define('API_BASE', 'https://api.themoviedb.org/3');
 
